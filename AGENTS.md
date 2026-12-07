@@ -27,4 +27,6 @@ Run these commands from the repository root:
 
 ## Commits and pull requests
 
-The history contains only `Initial commit`. Use short, descriptive subjects such as `Document appointment navigation checks`. In a pull request, identify the workflow checked, summarize the evidence, and link any relevant issue. Include the evidence filename when changing a finding.
+After each completed task that changes repository files, commit the task’s changes and push them to GitHub. Verify the published commit and include its link in the completion message.
+
+Use short, descriptive subjects such as `Document appointment navigation checks`. In a pull request, identify the workflow checked, summarize the evidence, and link any relevant issue. Include the evidence filename when changing a finding.
