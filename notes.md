@@ -159,3 +159,7 @@ Started on Overview as Student Workspace / Admin. Used Pharmacy → Add medicati
 - PH-FILTER-11: Cleared Search medications, entered “QA Category Edited” in Category, kept Low stock and applied filters. The result again contained 99 records, including category “QA_SM_20261207_Category” and a blank category. Category is not respected in this low-stock result.
 
 Together with PH-F09, these checks isolate both search and category discrepancies when Low stock is selected. The earlier fresh-tab repeat was in the same browser profile, so independently isolated session verification remains open. The low-stock threshold behavior at equality was not tested. No screenshot was captured.
+
+## Pharmacy filter repeat · 8 December 2026
+
+From Overview in a newly opened in-app browser tab, Student Workspace / Admin, opened Pharmacy. With Search medications “QA Birch Boundary D8”, empty Category and Inventory view “All medications”, “Apply filters” returned one matching record. Changing only Inventory view to “Low stock” and applying again returned 99 records, including unrelated “QA_SM_20261207_Medication” and “New Medication 2”. This is one additional reproduction of PH-FILTER-10 with the All medications control. Only the in-app browser was available, and isolation of its browser storage from prior tabs could not be established. An independent-session repeat remains open. No screenshot was captured.
