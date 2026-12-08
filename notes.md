@@ -198,3 +198,11 @@ On Overview as Student Workspace / Admin, selected “View all” under “Today
 ## Patient directory page numbering · 8 December 2026
 
 From Overview as Student Workspace / Admin, opened Patients. The initial list showed “343 records · Page 0” with Previous disabled. Searching for fictional QASageD8 returned the intended record and “1 record · Page 0”. Clearing the filter restored the initial page. Selecting Next changed the footer to “343 records · Page 1” and enabled Previous. The displayed Patients numbering starts at zero, while Appointments displayed Page 1 for its initial page in the Today’s visits check above. Navigation responded as expected. The numbering inconsistency remains a usability lead.
+
+## Pharmacy Low stock bypasses the medication search · 8 December 2026
+
+1. In a newly opened in-app browser tab, go from Overview to Pharmacy as Student Workspace / Admin.
+2. Enter “QANoMatchD8Z742” in “Search medications”, leave Category empty, select “All medications” and apply filters. The control showed zero records.
+3. Keep the search term and change only “Inventory view” to “Low stock”. Apply filters again.
+
+Expected zero records because narrowing the inventory view should preserve the entered search. The UI kept the term and showed 103 records, including “New Medication 2”. This reproduces the earlier exact-name mismatch with a different input and establishes the search defect without depending on a particular medication or the stock threshold. Staff cannot narrow the low-stock list by medication name. Counted as one verified functional finding based on repeated UI comparisons in newly opened tabs. Browser-profile isolation remains unverified.
