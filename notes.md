@@ -186,3 +186,7 @@ Expected upcoming visits to be dated today or later. Before and after reload, al
 ## Outstanding invoices dashboard comparison · 8 December 2026
 
 From Overview as Student Workspace / Admin, compared “Outstanding invoices” with Billing. The queue showed -₹984.50 and Unpaid for invoices 918533cb and 1367c528. Its “View all” link opened Billing with Status unset. The Billing list showed the same negative balances and also included Cancelled entries. The two views agreed on the amounts tested. The reason for the negative balances and the intended scope of “View all” are unverified. This check used existing records and established no additional defect.
+
+## Pending laboratory work link · 8 December 2026
+
+Opened Overview as Student Workspace / Admin. “Pending laboratory work” showed six orders, all Ordered or Sample Collected. Its “View all” link opened Lab orders with Status unset, 208 records, and three Cancelled rows on the first page. Applying the explicit ordered filter returned 65 records with only Ordered statuses on the first page. The destination therefore includes orders outside the dashboard queue. The intended scope of the generic link and a fresh-session repeat remain open.
