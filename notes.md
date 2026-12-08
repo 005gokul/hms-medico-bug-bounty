@@ -182,3 +182,7 @@ From Overview, Student Workspace / Admin, opened Pharmacy and searched fictional
 2. Compare the Visit dates with the dashboard date, then reload and repeat.
 
 Expected upcoming visits to be dated today or later. Before and after reload, all five entries displayed past dates, including fictional QA1208UXB Synthetic entries dated 22 May 1988 and 19 May 1989. Their Scheduled status is consistent with the status criterion, but their dates contradict the upcoming criterion. Staff relying on this queue see past visits in the space reserved for upcoming ones. Verified across two page loads, with browser-profile isolation unverified.
+
+## Outstanding invoices dashboard comparison · 8 December 2026
+
+From Overview as Student Workspace / Admin, compared “Outstanding invoices” with Billing. The queue showed -₹984.50 and Unpaid for invoices 918533cb and 1367c528. Its “View all” link opened Billing with Status unset. The Billing list showed the same negative balances and also included Cancelled entries. The two views agreed on the amounts tested. The reason for the negative balances and the intended scope of “View all” are unverified. This check used existing records and established no additional defect.
