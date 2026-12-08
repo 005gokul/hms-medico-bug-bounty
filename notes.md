@@ -213,3 +213,49 @@ Expected zero records because narrowing the inventory view should preserve the e
 2. Press Shift+Tab from “Close dialog”. Separately, focus “Save changes” and press Tab.
 
 Expected focus to wrap within the modal, from first to last and last to first. In the reverse direction (two attempts) and forward direction (one attempt), the page reported BODY as the active element and no dialog control had focus. A subsequent Tab after the initial reverse test returned focus to “Close dialog”. Closing the modal also restored focus to “Add medication”, providing a working focus-restoration control. Keyboard users temporarily lose focus on form controls at either edge. Verified in the in-app browser; another browser engine was not tested.
+
+## Follow-up verification · 8 December 2026
+
+All five checks began in the hosted Student Workspace as Admin, using fictional fixtures. Together with the five previously verified findings, these bring the report to ten. The repeat used another in-app tab. Browser-profile isolation remains unverified.
+
+### Patient search misses full display names
+
+1. From “Overview”, enter “QASageD8 Synthetic” in “Find a patient” and press Enter.
+2. Expect the displayed full name to match the fictional patient. The app opened “Patients” and showed “No patients to show”. Change the input to “QASageD8” and press Enter. The directory returned patient 4b40fea2.
+3. On “Patients”, enter the full name in “Search patients” and select “Apply filters”. The result again had zero records. Applying the first name alone returned one record.
+
+The global full-name query and first-name control were repeated in another tab. The directory full-name failure also reproduced after reload. The two entry points exhibit the same search defect. Staff who paste an exact display name can miss an existing patient.
+
+### Patients starts its visible numbering at zero
+
+1. From “Overview”, open “Patients” with no filters. Expect the first page to be numbered 1, as in “Appointments”. The footer showed “344 records · Page 0” with “Previous” disabled.
+2. Select “Next”. The footer changed to “Page 1” and “Previous” enabled.
+3. Compare “Appointments”, whose initial footer showed “Page 1” with “Previous” disabled.
+
+The first-page discrepancy reproduced in a second tab and matches the earlier directory observation. Navigation works, but a page reference of “Page 1” means different positions across modules.
+
+### Appointment rows display IDs for a patient with a known name
+
+1. From “Overview”, open “Appointments” with no filters. The “Patient” column should identify the patient by name, as it does on nearby rows.
+2. On the first page, compare QAClaude Valid Synthetic with two rows showing only 9dc9de4b. Open “View” on one named row and one ID-only row. Both detail views identify patient 6b1584b3a444b9199dc9de4b.
+3. Select the ID in an affected row. The patient chart opens with heading “QAClaude Valid Synthetic”. The Patients directory also finds that name using “QAClaude”.
+
+The two ID-only rows and the named row remained after reload and in another tab. Staff must open the chart to identify the patient in affected rows. The lookup or display cause is unverified.
+
+### Patient registration accepts future dates of birth
+
+1. From “Overview”, open “Patients” → “Add patient”. Fill the required fields with a fictional name, a valid fictional phone and gender. Enter 1 January 2040 under “Date of birth”. A date of birth should be on or before the registration date, 8 December 2026.
+2. Select “Save changes”. The save succeeded. After reload, filtering by “QADobCheckD8K” showed 1 January 2040 on patient 4a47334b.
+3. Repeat in another tab with “QADobCheckD8L” and 1 February 2041. The directory showed that date on patient 3dc1b116.
+
+Each trial used a different valid fictional phone. The phone-validation fixtures below used past dates as a date acceptance control. Staff can register a patient with a birth date that has yet to occur.
+
+### Patient registration accepts a letters-only phone number
+
+1. From “Overview”, open “Patients” → “Add patient”. Fill the other required fields using fictional data and a past birth date. Enter “syntheticletters” in required “Phone”. A required phone field should reject a value containing no telephone digits.
+2. Select “Save changes”. The save succeeded. After reload, searching for “QAPhoneCheckD8K” showed the exact value on patient 4a473352.
+3. Repeat in another tab with “QAPhoneCheckD8L” and “onlyletters”. The directory showed the exact value on patient 3dc1b11c.
+
+The future-birth fixtures used valid fictional phone numbers as a phone acceptance control. The two letters-only values cannot be dialed as stored.
+
+The reversed appointment interval and the scope of the pending laboratory “View all” link remain leads. Neither is counted in the report.

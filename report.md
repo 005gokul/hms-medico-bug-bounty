@@ -1,20 +1,51 @@
-# Billing charges for one unit when quantity is three
+# HMS Medico · Student Workspace / Admin
 
-1. In HMS Medico Student Workspace as Admin, open “Billing” → “Create invoice”. Select a fictional patient and enter one item with “Quantity” 3 and “Unit price” ₹12.50.
-2. Enter ₹2.25 tax and ₹1.50 discount. Save, reload, and open “View”.
+## Billing undercharges multiple units
 
-Expected subtotal ₹37.50 and balance ₹38.25. Saved details retained quantity 3 and price ₹12.50, but showed subtotal ₹12.50 and balance ₹13.25. Three invoices reproduced the ₹25.00 undercharge. Quantity-one controls showed the expected ₹13.25.
+1. Invoice three ₹12.50 units with ₹2.25 tax and ₹1.50 discount.
+2. Reopen “View”. Expected ₹38.25 due. Three invoices showed ₹13.25.
 
-# Billing list shows the balance as the total after payment
+## Billing total changes after payment
 
-1. Create a fictional invoice for one ₹20.00 item. Confirm “Total” and “Balance” both show ₹20.00.
-2. Open “View” → “Record payment”. Record a fictional ₹7.00 cash payment and compare the list with “Record details”.
+1. Record ₹7 against a ₹20 invoice.
+2. Compare list and details. Expected ₹20 total. List showed ₹13 on two invoices.
 
-Expected total ₹20.00 and balance ₹13.00. The list displayed ₹13.00 in both columns, while details retained total ₹20.00. A second invoice reproduced the discrepancy, which persisted after reload. Staff cannot read the original charge reliably from the list.
+## Upcoming appointments include past visits
 
-# Overview shows past visits under upcoming appointments
+1. Reload “Overview” on 8 December 2026.
+2. “Upcoming appointments” showed five past visits instead of future visits.
 
-1. On 8 December 2026, open “Overview” and find “Upcoming appointments”.
-2. Compare the displayed dates with the dashboard date, then reload.
+## Low stock ignores medication search
 
-The section describes “The next scheduled visits across your hospital”, so visits should be dated today or later. Across both page loads, all five entries were dated between 1988 and 1990. Past visits occupied the slots intended for upcoming ones.
+1. Search “QANoMatchD8Z742”. Expect zero matches.
+2. Apply “Low stock”. Unrelated medications appeared.
+
+## Pharmacy dialog loses keyboard focus
+
+1. Open “Add medication”.
+2. Shift+Tab from “Close dialog”. Focus left the form instead of wrapping to “Save changes”.
+
+## Patient search misses full names
+
+1. Submit “QASageD8 Synthetic” in “Find a patient” or “Search patients”.
+2. Expected the patient. Only “QASageD8” returned it.
+
+## Patients numbers its first page zero
+
+1. Open “Patients”. With “Previous” disabled, it shows “Page 0”.
+2. Compare “Appointments”, which starts at “Page 1”.
+
+## Appointments omits patient names
+
+1. Open “Appointments”.
+2. Compare rows for QAClaude Valid Synthetic. Two display only ID 9dc9de4b where the name should appear.
+
+## Patients accepts future births
+
+1. Save a fictional patient with “Date of birth” in 2040.
+2. Expected rejection. The future date persisted.
+
+## Patients accepts letters as a phone number
+
+1. Register with “Phone” set to “syntheticletters”.
+2. Expected rejection. The directory retained the value.
