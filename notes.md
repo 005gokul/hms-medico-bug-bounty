@@ -121,3 +121,13 @@ Starting state Overview, Student Workspace / Admin. Used fictional patient QASag
 - BILL-LIST-02: Created invoice 1603b5a1 with one ₹20 item. Before payment list and detail showed total 20 and balance 20. After a fictional ₹7 cash payment, detail showed total 20, paid 7, balance 13 and partial; the list showed ₹13 in both columns. A fresh in-app browser tab in Student Workspace / Admin showed the same list values. Two invoices reproduce the list/detail discrepancy. The fresh tab's browser-profile isolation is unverified.
 
 Both payment records are fictional workshop data. No screenshot was captured in this round. The existing report screenshot predates the revised report.
+
+## Appointment status and filter check · 8 December 2026
+
+Started on Overview in Student Workspace / Admin. The “Appointments” list, “Update status” action and patient chart establish the expected visible booking and saved status. Used fictional patient QASageD8 Synthetic and existing booking d154d1d5.
+
+- APPT-02: Filtered by QASageD8 Synthetic. The list and “View” showed QACedarD7 Synthetic, 15 Dec 2026, 10:00–10:30, Scheduled, matching the earlier saved booking and chart. Pass.
+- APPT-03: In “View” → “Update status”, selected “completed” and entered “Fictional status check”. After saving and reloading, the list showed Completed. Detail showed completed and the note. The patient chart's Appointments tab also showed the same doctor, time and Completed. Pass for this one transition and read-back.
+- APPT-04: Changed only the Patient filter to fictional QA Vercel 1208 Patient R7C3 and selected “Apply filters”. The list showed one appointment for that patient and no QASageD8 appointment. Pass at this filter scope.
+
+No new discrepancy was observed in these checks. This run did not test rescheduling, cancellation, no-show transitions or booking time boundaries. No screenshot was captured.
