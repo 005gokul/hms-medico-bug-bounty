@@ -149,3 +149,13 @@ Starting state Overview, Student Workspace / Admin. The “Add medication” lab
 | PH-F09 | Search, Category and Inventory view | Active control “QA Koru D8 Control”, category “QA Category Edited”, stock 3, reorder 5. With its exact name and category, All medications returned one record. Changing only Inventory view to Low stock returned 99 records, including unrelated names and categories. In a newly opened tab with the same role, same name and category and Low stock, 100 records appeared, including “New Medication 2” with blank category. | Reproduced filter discrepancy twice with an All medications control. The repeat tab's independent session isolation is unverified. |
 
 The first record ID ends cd97eb35 and the active control ends 4ca196d9. The latter's edited zero values were checked in detail before reload; its name and revised brand appeared after reload. No new screenshot was captured. Empty optional fields, numeric negative and fractional boundaries, all edit fields after save, stock-add boundaries, dispensing fields and independent-session reproduction remain untested. These results do not complete every possible field case.
+
+## Pharmacy filter isolation and boundaries · 8 December 2026
+
+Started on Overview as Student Workspace / Admin. Used Pharmacy → Add medication and the visible validation message as the numeric boundary source. Each check ran once.
+
+- PH-BOUND-01: Entered -1 in Stock quantity, Reorder level and Unit price with fictional name “QA Birch Boundary D8”. Save displayed “Value must be greater than or equal to 0” beside all three and did not close the form. Changing all three to 0 saved successfully; the inventory list showed 0, 0 and ₹0.00. Pass for these tested boundaries.
+- PH-FILTER-10: With Search medications “QA Birch Boundary D8”, empty Category and Inventory view Low stock, Apply filters returned 99 records, including unrelated “QA_SM_20261207_Medication” and “New Medication 2”. The same exact search under All medications had returned the single matching record. Search is not respected in this low-stock result.
+- PH-FILTER-11: Cleared Search medications, entered “QA Category Edited” in Category, kept Low stock and applied filters. The result again contained 99 records, including category “QA_SM_20261207_Category” and a blank category. Category is not respected in this low-stock result.
+
+Together with PH-F09, these checks isolate both search and category discrepancies when Low stock is selected. The earlier fresh-tab repeat was in the same browser profile, so independently isolated session verification remains open. The low-stock threshold behavior at equality was not tested. No screenshot was captured.
