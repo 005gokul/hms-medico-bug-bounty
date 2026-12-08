@@ -175,3 +175,10 @@ Opened a new in-app browser tab as Student Workspace / Admin. The patient-filter
 ## Pharmacy stock addition · 8 December 2026
 
 From Overview, Student Workspace / Admin, opened Pharmacy and searched fictional “QA Birch Boundary D8”. Record 7cf65182 showed stock 0. “Add stock” → “Quantity to add” 2 saved, and reopened detail showed stock 2. A second Add stock attempt with 0 showed “Value must be greater than or equal to 1” and kept the form open. Pass for positive addition and zero validation. One attempt each; reload and other boundaries were not tested. No screenshot was captured.
+
+## Overview shows past visits as upcoming · 8 December 2026
+
+1. Open Overview as Student Workspace / Admin on 8 December 2026. Find “Upcoming appointments” and its description, “The next scheduled visits across your hospital”.
+2. Compare the Visit dates with the dashboard date, then reload and repeat.
+
+Expected upcoming visits to be dated today or later. Before and after reload, all five entries displayed past dates, including fictional QA1208UXB Synthetic entries dated 22 May 1988 and 19 May 1989. Their Scheduled status is consistent with the status criterion, but their dates contradict the upcoming criterion. Staff relying on this queue see past visits in the space reserved for upcoming ones. Verified across two page loads, with browser-profile isolation unverified.
