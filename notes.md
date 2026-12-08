@@ -171,3 +171,7 @@ From Overview, Student Workspace / Admin, opened Appointments → “Book appoin
 ## Appointment reversed-time repeat · 8 December 2026
 
 Opened a new in-app browser tab as Student Workspace / Admin. The patient-filtered list still displayed the previous 20 December 15:00–14:00 Scheduled booking and the earlier 15 December 10:00–10:30 Completed booking. Created a second fictional booking for the same patient and doctor on 21 December, 15:00–14:00, reason “QA reversed time repeat”. Save reported “Changes saved”, and the list showed that date and range as Scheduled. The new tab's independent browser-storage isolation is unverified. The normal booking is a valid-time control. Whether the app intends an earlier end time to imply an overnight visit remains unclear, so this remains a lead pending an authoritative expectation. No screenshot was captured.
+
+## Pharmacy stock addition · 8 December 2026
+
+From Overview, Student Workspace / Admin, opened Pharmacy and searched fictional “QA Birch Boundary D8”. Record 7cf65182 showed stock 0. “Add stock” → “Quantity to add” 2 saved, and reopened detail showed stock 2. A second Add stock attempt with 0 showed “Value must be greater than or equal to 1” and kept the form open. Pass for positive addition and zero validation. One attempt each; reload and other boundaries were not tested. No screenshot was captured.
