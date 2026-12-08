@@ -259,3 +259,22 @@ Each trial used a different valid fictional phone. The phone-validation fixtures
 The future-birth fixtures used valid fictional phone numbers as a phone acceptance control. The two letters-only values cannot be dialed as stored.
 
 The reversed appointment interval and the scope of the pending laboratory “View all” link remain leads. Neither is counted in the report.
+
+## Live recheck of all ten findings · 8 December 2026
+
+Started from Overview in a new in-app tab displaying Student Workspace / Admin. All ten reported behaviors reproduced. The pagination observation is a cross-module usability inconsistency. For the two registration checks, the expectation follows from the meaning of the field label. The app gives no explicit validation policy for those cases.
+
+| Finding | Recheck and control |
+|---|---|
+| Invoice arithmetic | Fresh invoice 1367c77e retained quantity 3 and unit price ₹12.50 but showed subtotal ₹12.50 and ₹13.25 due after ₹2.25 tax and ₹1.50 discount. Expected ₹38.25. Also reopened d154d1e6 with identical figures. |
+| Partial-payment total | On the new invoice, recording a fictional ₹3 cash payment changed both list columns to ₹10.25. Detail retained total ₹13.25 and paid ₹3. Reopened 1603b5a1 and 1603b500. Their respective totals/balances were ₹20/₹13 and ₹13.25/₹8.25. The previous report incorrectly gave ₹13 for both list balances. |
+| Upcoming visits | All five visible scheduled visits were in the past, dated from 22 May 1988 to 1 January 1990. |
+| Low-stock search | With QANoMatchD8Z742, All medications returned 0 records. Keeping the term and selecting Low stock returned 103, including New Medication 2. |
+| Medication dialog focus | Opening Add medication focused Close dialog. Shift+Tab from there and Tab from Save changes both made BODY the active element. |
+| Full-name search | Submitted QASageD8 Synthetic through both Find a patient and Search patients. Both returned 0. QASageD8 alone returned patient 4b40fea2 through each route. |
+| Pagination | With Previous disabled in both modules, Patients showed 354 records · Page 0 and Appointments showed 687 records · Page 1. The inconsistency is in the displayed numbering. |
+| Appointment name | Two rows showed only 9dc9de4b. Another showed QAClaude Valid Synthetic for the same suffix. Selecting the ID-only button opened the chart headed QAClaude Valid Synthetic. |
+| Future birth | Registered QAAuditBirthK Synthetic with a numeric phone. After a reload and first-name search, patient 1367c764 showed 1 January 2040. |
+| Letters-only phone | Registered QAAuditPhoneK Synthetic with a past birth date. After a reload and first-name search, patient 1367c76b retained syntheticletters. |
+
+The registrations, invoice and payment used fictional workshop data. The recheck covered the in-app browser only. Independent browser-profile isolation was unverified.

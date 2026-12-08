@@ -3,17 +3,17 @@
 ## Billing undercharges multiple units
 
 1. Invoice three ₹12.50 units with ₹2.25 tax and ₹1.50 discount.
-2. Reopen “View”. Expected ₹38.25 due. Three invoices showed ₹13.25.
+2. Reopen “View”. Expected ₹38.25 due. Four invoices showed ₹13.25.
 
 ## Billing total changes after payment
 
 1. Record ₹7 against a ₹20 invoice.
-2. Compare list and details. Expected ₹20 total. List showed ₹13 on two invoices.
+2. Compare list and details. Expected ₹20 total. List showed the ₹13 balance as total.
 
 ## Upcoming appointments include past visits
 
 1. Reload “Overview” on 8 December 2026.
-2. “Upcoming appointments” showed five past visits instead of future visits.
+2. “Upcoming appointments” showed five past visits dated 1988–1990.
 
 ## Low stock ignores medication search
 
@@ -28,9 +28,9 @@
 ## Patient search misses full names
 
 1. Submit “QASageD8 Synthetic” in “Find a patient” or “Search patients”.
-2. Expected the patient. Only “QASageD8” returned it.
+2. Expected the patient. “QASageD8” alone returned it.
 
-## Patients numbers its first page zero
+## Patients uses inconsistent page numbering
 
 1. Open “Patients”. With “Previous” disabled, it shows “Page 0”.
 2. Compare “Appointments”, which starts at “Page 1”.
