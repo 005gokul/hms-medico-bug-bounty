@@ -190,3 +190,7 @@ From Overview as Student Workspace / Admin, compared “Outstanding invoices” 
 ## Pending laboratory work link · 8 December 2026
 
 Opened Overview as Student Workspace / Admin. “Pending laboratory work” showed six orders, all Ordered or Sample Collected. Its “View all” link opened Lab orders with Status unset, 208 records, and three Cancelled rows on the first page. Applying the explicit ordered filter returned 65 records with only Ordered statuses on the first page. The destination therefore includes orders outside the dashboard queue. The intended scope of the generic link and a fresh-session repeat remain open.
+
+## Today’s visits link · 8 December 2026
+
+On Overview as Student Workspace / Admin, selected “View all” under “Today's visits”. The link set Date to 8 December 2026 and Status to scheduled in Appointments. The first page showed ten visits, all dated 8 December and marked Scheduled, with 28 total records reported. This passed the date and status carry-through check for the first page. It provides a comparison for the broader Laboratory and Billing links, whose intended scope remains unverified.
