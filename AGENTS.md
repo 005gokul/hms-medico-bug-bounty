@@ -5,7 +5,7 @@
 This repository holds QA notes and submission evidence for the [HMS Medico workshop challenge](https://codex-workshop.aridwave8.chatgpt.site/). Testing takes place in the hosted app. The repository has no local application, build step, or automated test suite.
 
 - `README.md` identifies the project.
-- `HMS-MEDICO-QA-CONTEXT.md` records the workshop rules, ShopLedger reference examples, and the HMS Medico investigation plan.
+- `HMS-MEDICO-QA-CONTEXT.md` records the challenge rules, evidence from the hosted HMS Medico workspace, and the next functional checks.
 - Use `notes.md` for working observations, controls, and unresolved hypotheses. Save verified findings in `report.md` at the repository root.
 - Give evidence images descriptive lowercase names such as `appointment-report.png`. Use fictional data and crop unrelated personal details from screenshots.
 

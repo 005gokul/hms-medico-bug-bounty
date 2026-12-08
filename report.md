@@ -1,11 +1,17 @@
-# Billing charges for one unit when the invoice shows three
+# Billing invoice quantity understates charges
 
-In the HMS Medico Student Workspace, an Admin can save an invoice that lists three units but charges for only one. The error affects both the invoice total and the unpaid balance shown in Billing.
+In HMS Medico Student Workspace, an Admin can save an invoice that lists three units but charges for one.
 
-1. Open “Billing” and select “Create invoice”. Select a fictional patient. Under “Invoice items”, enter a description, set “Quantity” to 3 and set “Unit price” to ₹12.50.
-2. Enter ₹2.25 in “Tax amount” and ₹1.50 in “Discount amount”, then select “Save changes”.
-3. Reload Billing, filter by the same patient and choose “View” on the new invoice. Compare the saved quantity, unit price, subtotal and balance.
+1. Open “Billing” → “Create invoice” and select a fictional patient. Enter a description, “Quantity” 3 and “Unit price” ₹12.50.
+2. Enter “Tax amount” ₹2.25 and “Discount amount” ₹1.50. Save, reload Billing, filter by the patient and select “View”.
+3. Compare the quantity, unit price, line amount, subtotal and balance.
 
-Three units at ₹12.50 should produce a ₹37.50 subtotal. Adding ₹2.25 tax and subtracting ₹1.50 discount gives ₹38.25 due. “Record details” showed quantity 3 and unit price 12.5, yet the line amount and subtotal were both 12.5. The invoice list and detail view both showed ₹13.25 due.
+The expected subtotal is ₹37.50 and the unpaid balance is ₹38.25. The saved detail showed quantity 3 and unit price 12.5, but line amount and subtotal 12.5. The balance was ₹13.25, an understatement of ₹25.00. Three quantity-three invoices reproduced the result. Quantity-one controls showed the expected ₹13.25. One repeat used the patient chart’s “Create invoice” action.
 
-Two independently created quantity-three invoices produced the same ₹25.00 shortfall, including one created from a newly opened browser tab. A control invoice for the same patient used identical inputs except for quantity 1. Its ₹13.25 total was correct. A staff member relying on the displayed balance would therefore request ₹25.00 too little on either three-unit invoice.
+# Billing list shows balance as total after partial payment
+
+1. Create an invoice for one fictional item at ₹20.00. The list and detail show ₹20.00 total and ₹20.00 balance.
+2. Open “View” → “Record payment”, record a fictional cash payment of ₹7.00, and return to Billing.
+3. Compare the list’s “Total” and “Balance” columns with “Record details”.
+
+The detail retained total amount 20, amount paid 7 and balance 13. The list showed ₹13.00 under both “Total” and “Balance”. A separate invoice reproduced the discrepancy after a ₹5 payment. Reloading and opening a fresh tab preserved the list result. Staff cannot reliably read the original invoice total from the list.
