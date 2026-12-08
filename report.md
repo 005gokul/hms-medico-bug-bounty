@@ -1,17 +1,20 @@
-# Billing invoice quantity understates charges
+# Billing charges for one unit when quantity is three
 
-In HMS Medico Student Workspace, an Admin can save an invoice that lists three units but charges for one.
+1. In HMS Medico Student Workspace as Admin, open “Billing” → “Create invoice”. Select a fictional patient and enter one item with “Quantity” 3 and “Unit price” ₹12.50.
+2. Enter ₹2.25 tax and ₹1.50 discount. Save, reload, and open “View”.
 
-1. Open “Billing” → “Create invoice” and select a fictional patient. Enter a description, “Quantity” 3 and “Unit price” ₹12.50.
-2. Enter “Tax amount” ₹2.25 and “Discount amount” ₹1.50. Save, reload Billing, filter by the patient and select “View”.
-3. Compare the quantity, unit price, line amount, subtotal and balance.
+Expected subtotal ₹37.50 and balance ₹38.25. Saved details retained quantity 3 and price ₹12.50, but showed subtotal ₹12.50 and balance ₹13.25. Three invoices reproduced the ₹25.00 undercharge. Quantity-one controls showed the expected ₹13.25.
 
-The expected subtotal is ₹37.50 and the unpaid balance is ₹38.25. The saved detail showed quantity 3 and unit price 12.5, but line amount and subtotal 12.5. The balance was ₹13.25, an understatement of ₹25.00. Three quantity-three invoices reproduced the result. Quantity-one controls showed the expected ₹13.25. One repeat used the patient chart’s “Create invoice” action.
+# Billing list shows the balance as the total after payment
 
-# Billing list shows balance as total after partial payment
+1. Create a fictional invoice for one ₹20.00 item. Confirm “Total” and “Balance” both show ₹20.00.
+2. Open “View” → “Record payment”. Record a fictional ₹7.00 cash payment and compare the list with “Record details”.
 
-1. Create an invoice for one fictional item at ₹20.00. The list and detail show ₹20.00 total and ₹20.00 balance.
-2. Open “View” → “Record payment”, record a fictional cash payment of ₹7.00, and return to Billing.
-3. Compare the list’s “Total” and “Balance” columns with “Record details”.
+Expected total ₹20.00 and balance ₹13.00. The list displayed ₹13.00 in both columns, while details retained total ₹20.00. A second invoice reproduced the discrepancy, which persisted after reload. Staff cannot read the original charge reliably from the list.
 
-The detail retained total amount 20, amount paid 7 and balance 13. The list showed ₹13.00 under both “Total” and “Balance”. A separate invoice reproduced the discrepancy after a ₹5 payment. Reloading and opening a fresh tab preserved the list result. Staff cannot reliably read the original invoice total from the list.
+# Overview shows past visits under upcoming appointments
+
+1. On 8 December 2026, open “Overview” and find “Upcoming appointments”.
+2. Compare the displayed dates with the dashboard date, then reload.
+
+The section describes “The next scheduled visits across your hospital”, so visits should be dated today or later. Across both page loads, all five entries were dated between 1988 and 1990. Past visits occupied the slots intended for upcoming ones.
