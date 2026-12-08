@@ -206,3 +206,10 @@ From Overview as Student Workspace / Admin, opened Patients. The initial list sh
 3. Keep the search term and change only “Inventory view” to “Low stock”. Apply filters again.
 
 Expected zero records because narrowing the inventory view should preserve the entered search. The UI kept the term and showed 103 records, including “New Medication 2”. This reproduces the earlier exact-name mismatch with a different input and establishes the search defect without depending on a particular medication or the stock threshold. Staff cannot narrow the low-stock list by medication name. Counted as one verified functional finding based on repeated UI comparisons in newly opened tabs. Browser-profile isolation remains unverified.
+
+## Pharmacy medication dialog loses keyboard focus at its edges · 8 December 2026
+
+1. Open Pharmacy as Student Workspace / Admin in a new in-app tab and select “Add medication”. The modal opens with “Close dialog” focused.
+2. Press Shift+Tab from “Close dialog”. Separately, focus “Save changes” and press Tab.
+
+Expected focus to wrap within the modal, from first to last and last to first. In the reverse direction (two attempts) and forward direction (one attempt), the page reported BODY as the active element and no dialog control had focus. A subsequent Tab after the initial reverse test returned focus to “Close dialog”. Closing the modal also restored focus to “Add medication”, providing a working focus-restoration control. Keyboard users temporarily lose focus on form controls at either edge. Verified in the in-app browser; another browser engine was not tested.
