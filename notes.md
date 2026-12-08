@@ -194,3 +194,7 @@ Opened Overview as Student Workspace / Admin. “Pending laboratory work” show
 ## Today’s visits link · 8 December 2026
 
 On Overview as Student Workspace / Admin, selected “View all” under “Today's visits”. The link set Date to 8 December 2026 and Status to scheduled in Appointments. The first page showed ten visits, all dated 8 December and marked Scheduled, with 28 total records reported. This passed the date and status carry-through check for the first page. It provides a comparison for the broader Laboratory and Billing links, whose intended scope remains unverified.
+
+## Patient directory page numbering · 8 December 2026
+
+From Overview as Student Workspace / Admin, opened Patients. The initial list showed “343 records · Page 0” with Previous disabled. Searching for fictional QASageD8 returned the intended record and “1 record · Page 0”. Clearing the filter restored the initial page. Selecting Next changed the footer to “343 records · Page 1” and enabled Previous. The displayed Patients numbering starts at zero, while Appointments displayed Page 1 for its initial page in the Today’s visits check above. Navigation responded as expected. The numbering inconsistency remains a usability lead.
