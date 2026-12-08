@@ -131,3 +131,21 @@ Started on Overview in Student Workspace / Admin. The “Appointments” list, �
 - APPT-04: Changed only the Patient filter to fictional QA Vercel 1208 Patient R7C3 and selected “Apply filters”. The list showed one appointment for that patient and no QASageD8 appointment. Pass at this filter scope.
 
 No new discrepancy was observed in these checks. This run did not test rescheduling, cancellation, no-show transitions or booking time boundaries. No screenshot was captured.
+
+## Pharmacy inventory field checks · 8 December 2026
+
+Starting state Overview, Student Workspace / Admin. The “Add medication” labels establish the fields and the asterisk marks Medication name required. Save and read-back checks use the values entered as the expectation. Each check ran once unless specified.
+
+| ID | Field or control | Input and result | Outcome |
+|---|---|---|---|
+| PH-F01 | Medication name | Blank was rejected in PH-01 above. “QA Koru D8 Field” saved and appeared in the list and detail. | Pass at required and ordinary-value scope |
+| PH-F02 | Brand | “QA Brand Koru” saved and appeared in detail. On a separate active control, edit to “QA Koru Revised” persisted in detail and the list after reload. | Pass |
+| PH-F03 | Category | “QA Category Koru” saved and appeared in detail. Active control “QA Category Edited” appeared in its list and detail. | Pass at create/read scope |
+| PH-F04 | Stock quantity | 7 saved and appeared in detail. Active control saved 3; editing it to 0 showed 0 in detail. | Pass for these values |
+| PH-F05 | Reorder level | 2 saved and appeared in detail. Active control saved 5; editing it to 0 showed 0 in detail. | Pass for these values |
+| PH-F06 | Unit price | 12.50 saved and appeared as 12.5 in detail. Active control saved 0.01; editing it to 0 showed 0 in detail. | Pass for these values |
+| PH-F07 | Expiry date | 31 December 2028 appeared in the list and as 2028-12-31 in detail. Active control saved 28 February 2029 and showed the same date. | Pass for these dates |
+| PH-F08 | Catalog visibility | Active saved as is Active true. Edited the first record to Inactive along with other changes; the app said “Changes saved” but searches under “All medications” returned no match for the new name. An active comparison record with the new category appeared. | Active read-back pass; inactive flag and other edited fields could not be read back through the list. The meaning of “All medications” for inactive records needs clarification. |
+| PH-F09 | Search, Category and Inventory view | Active control “QA Koru D8 Control”, category “QA Category Edited”, stock 3, reorder 5. With its exact name and category, All medications returned one record. Changing only Inventory view to Low stock returned 99 records, including unrelated names and categories. In a newly opened tab with the same role, same name and category and Low stock, 100 records appeared, including “New Medication 2” with blank category. | Reproduced filter discrepancy twice with an All medications control. The repeat tab's independent session isolation is unverified. |
+
+The first record ID ends cd97eb35 and the active control ends 4ca196d9. The latter's edited zero values were checked in detail before reload; its name and revised brand appeared after reload. No new screenshot was captured. Empty optional fields, numeric negative and fractional boundaries, all edit fields after save, stock-add boundaries, dispensing fields and independent-session reproduction remain untested. These results do not complete every possible field case.
